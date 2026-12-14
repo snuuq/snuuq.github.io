@@ -481,7 +481,7 @@ main {
 }
 
 .document-list,
-.publication-ordered,
+.publication-list,
 .sessions-ordered {
   width: min(calc(100% - 2rem), 1240px);
   margin: 0 auto;
@@ -581,16 +581,17 @@ main {
   font-size: 0.98rem;
 }
 
-.publication-ordered {
+.publication-list {
   max-width: 1240px;
 }
 
-.publication-ordered ol {
+.publication-list ul {
   margin: 0;
   padding-left: 1.8rem;
+  list-style-type: disc;
 }
 
-.publication-ordered li {
+.publication-list li {
   margin-bottom: 1rem;
   font-size: 1rem;
 }
@@ -1071,7 +1072,7 @@ main {
   .seminar-detail,
   .news-page-list,
   .document-list,
-  .publication-ordered,
+  .publication-list,
   .sessions-ordered,
   .seminar-series-list {
     width: min(calc(100% - 2rem), 100%);
