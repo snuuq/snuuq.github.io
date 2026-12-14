@@ -7,4 +7,4 @@ joined: 2025-07-01
 ---
 
 
-Statistical analysis on Tabular Foundation Model
+Statistical analysis of tabular foundation models

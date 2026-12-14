@@ -10,4 +10,4 @@ links:
   linkedin: https://www.linkedin.com/in/cos18/
 ---
 
-Statistical analysis on Tabular Foundation Model
+Statistical analysis of tabular foundation models

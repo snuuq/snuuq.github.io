@@ -7,4 +7,4 @@ emailMasked: sms010 (at) snu (dot) ac (dot) kr
 joined: 2026-03-01
 ---
 
-Neural Symbolic Model
+Neuro-symbolic models

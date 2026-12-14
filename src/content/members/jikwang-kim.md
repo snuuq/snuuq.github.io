@@ -7,4 +7,4 @@ photo: /images/members/jikwang-kim.png
 joined: 2025-03-01
 ---
 
-Physics-informed machine learning, Generative Modeling with Statistical Inference.
+Physics-informed machine learning, generative modeling with statistical inference

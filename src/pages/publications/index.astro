@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import PublicationCitation from "../../components/PublicationCitation.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const allPublications = await getCollection("publications");
@@ -47,14 +48,7 @@ const groupedPublications = typeOrder
         <ul>
           {group.items.map((item) => (
             <li>
-              {item.data.authors}. <span class="publication-title-inline">{item.data.title}</span>, <em>{item.data.venue}</em>, {item.data.yearLabel ?? item.data.year}.
-              {item.data.links.length > 0 && (
-                <span class="publication-links-inline">
-                  {item.data.links.map((link) => (
-                    <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
-                  ))}
-                </span>
-              )}
+              <PublicationCitation publication={item} />
             </li>
           ))}
         </ul>

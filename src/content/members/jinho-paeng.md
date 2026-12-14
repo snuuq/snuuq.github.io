@@ -9,4 +9,4 @@ alumni:
   ended: 2026-08-31
 ---
 
-Physics-Informed Diffusion Model
+Physics-informed diffusion models

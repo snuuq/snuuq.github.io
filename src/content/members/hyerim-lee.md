@@ -9,4 +9,4 @@ alumni:
   ended: 2026-08-31
 ---
 
-Computer model calibration using conditional variational auto encoder model
+Computer model calibration using conditional variational autoencoders

@@ -7,4 +7,4 @@ emailMasked: dayeon0302 (at) snu (dot) ac (dot) kr
 joined: 2026-03-01
 ---
 
-Bayesian Experimental Design, Climate Model Calibration
+Bayesian experimental design, climate model calibration

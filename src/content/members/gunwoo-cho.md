@@ -9,4 +9,4 @@ links:
   linkedin: https://www.linkedin.com/in/gunwoo-cho-84a76a305/
 ---
 
-Spatio-Temporal Prediction
+Spatio-temporal prediction

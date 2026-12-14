@@ -8,4 +8,4 @@ links:
   homepage: https://sites.google.com/knu.ac.kr/kyeongtaeko/home
 ---
 
-Neural Symbolic Regression
+Neuro-symbolic regression

@@ -7,4 +7,4 @@ photo: /images/members/heejoon-byun.jpg
 joined: 2025-03-01
 ---
 
-Computer model calibration, Likelihood/Distribution-free inference, Deep generative models
+Computer model calibration, likelihood-free and distribution-free inference, deep generative models

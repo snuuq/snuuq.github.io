@@ -3,7 +3,7 @@ title: Conditional Optimal Transport on Function Spaces
 series: journal-club
 speaker: Myeonggeum Ko
 date: 2026-09-22
-materials: TBA
+materials: "#"
 ---
 
 Conditional optimal transport provides a framework for representing conditional measures through block-triangular Monge maps. This work develops constrained optimal transport problems and their Kantorovich relaxations in separable infinite-dimensional function spaces, extending triangular transport theory beyond finite-dimensional settings and allowing for general cost functions.

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  publication: CollectionEntry<"publications">;
+}
+
+const { publication } = Astro.props;
+const { authors, title, venue, yearLabel, year, links } = publication.data;
+---
+
+{authors}. <span class="publication-title-inline">{title}</span>, <em>{venue}</em>, {yearLabel ?? year}.
+{links.length > 0 && (
+  <span class="publication-links-inline">
+    {links.map((link) => (
+      <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+    ))}
+  </span>
+)}

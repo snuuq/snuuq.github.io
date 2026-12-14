@@ -7,4 +7,4 @@ emailMasked: sycy01 (at) snu (dot) ac (dot) kr
 joined: 2025-03-01
 ---
 
-Physics Informed Neural Network
+Physics-informed neural networks

@@ -10,4 +10,4 @@ links:
   homepage: https://www.wonchang.net/
 ---
 
-Uncertainty quantification, spatial statistics, and scientific machine learning.
+Uncertainty quantification, spatial statistics, and scientific machine learning
