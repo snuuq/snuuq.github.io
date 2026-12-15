@@ -1,56 +1,53 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import PublicationCitation from "../../components/PublicationCitation.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { topicPlaceholder } from "../../lib/placeholders";
+
+const researchPage = await getEntry("pages", "research");
+if (!researchPage) throw new Error("Missing src/content/pages/research.md");
+const { Content: ResearchIntro } = await researchPage.render();
+
+const publicationsById = new Map<number, CollectionEntry<"publications">>();
+for (const publication of await getCollection("publications")) {
+  const id = publication.data.sortId;
+  if (id === undefined) continue;
+  const existing = publicationsById.get(id);
+  if (existing) {
+    throw new Error(`Duplicate publication sortId ${id} in ${existing.id} and ${publication.id}`);
+  }
+  publicationsById.set(id, publication);
+}
 
 const topics = (
   await Promise.all(
     (await getCollection("researchTopics")).map(async (topic) => {
       const { Content } = await topic.render();
-      return { ...topic, Content };
+      const publications = topic.data.selectedPublications.map((id) => {
+        const publication = publicationsById.get(id);
+        if (!publication) throw new Error(`Unknown publication sortId ${id} in ${topic.id}`);
+        return publication;
+      });
+      return { ...topic, Content, publications };
     })
   )
 ).sort((a, b) => a.data.order - b.data.order);
+
 const bandClasses = ["is-blue", "is-green", "is-cream"];
 const topicAccents = ["#d8edf8", "#d9efcf", "#f0ead1", "#d8edf8", "#d9efcf"];
-const topicDescriptions = {
-  "Variational Deep Neural Networks":
-    "We focus on statistically grounded deep learning methods for structured scientific data, especially when reliable uncertainty estimates matter as much as raw predictive accuracy.",
-  "Tabular Foundation Models":
-    "Our work studies how modern tabular foundation models behave under distribution shift, calibration pressure, and real decision-making settings where trustworthy deployment is essential.",
-  "Normalizing Flows and Bayesian Inference":
-    "This line of work emphasizes flexible posterior approximation and scalable Bayesian workflows for inverse problems and simulation-based scientific inference.",
-  "Conformal Prediction":
-    "We develop conformal tools that provide finite-sample uncertainty guarantees and adapt them to scientific models, forecasting problems, and structured prediction tasks.",
-  "Physics-Informed Machine Learning":
-    "We integrate physical knowledge with machine learning models to improve reconstruction, prediction, and uncertainty quantification for complex spatio-temporal systems."
-};
 ---
 
-<BaseLayout title="Research" currentPath="/research/">
+<BaseLayout title={researchPage.data.title} currentPath="/research/">
   <section class="page-title-section">
     <div class="content-narrow">
-      <h1 class="page-title">Research</h1>
+      <h1 class="page-title">{researchPage.data.title}</h1>
     </div>
   </section>
 
   <section class="research-intro">
     <div class="overview-wrap">
       <div class="plain-copy">
-        <p class="lead-paragraph">
-          Research at the Uncertainty Quantification Lab covers a broad range of topics on statistical machine learning,
-          uncertainty-aware prediction, and scientific modeling.
-        </p>
-        <p>
-          Our lab develops statistically principled methods for complex mathematical models, deep neural networks, and
-          large-scale scientific data. The work spans conformal prediction, Bayesian inference, tabular foundation
-          models, and physics-informed learning, with applications to climate science, disease forecasting, and
-          biomedical research.
-        </p>
-        <p>
-          For prospective students, this page provides an overview of ongoing research directions. Topic-wise details and
-          representative outputs are listed below in each section.
-        </p>
+        <ResearchIntro />
       </div>
     </div>
   </section>
@@ -60,25 +57,28 @@ const topicDescriptions = {
       <div class="research-band-inner">
         <h2 class="research-band-title">{topic.data.title}</h2>
         <div class={`research-band-grid ${index % 2 === 1 ? "is-reversed" : ""}`}>
-          <div class="rich-copy">
-            <div class="markdown-copy compact-markdown">
-              <topic.Content />
-            </div>
-            <p>{topicDescriptions[topic.data.title] ?? "We pursue methods that balance statistical rigor, practical usefulness, and uncertainty-aware decision making."}</p>
-
-            <h3 class="research-sublist-title">Recent themes</h3>
-            <ul>
-              {topic.data.highlights.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-
           <div class="research-band-media">
             <img
               src={topic.data.image ?? topicPlaceholder(topic.data.title, topicAccents[index % topicAccents.length])}
               alt={topic.data.imageAlt ?? `${topic.data.title} research image`}
             />
+          </div>
+
+          <div class="rich-copy">
+            <div class="markdown-copy compact-markdown">
+              <topic.Content />
+            </div>
+
+            {topic.publications.length > 0 && (
+              <>
+                <h3 class="research-sublist-title">Selected Publications and Preprints</h3>
+                <ul class="selected-publications">
+                  {topic.publications.map((publication) => (
+                    <li><PublicationCitation publication={publication} /></li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -2,10 +2,7 @@
 title: Physics-Informed Machine Learning
 order: 3
 image: /images/research/pinn.png
-highlights:
-  - Physics-Informed Neural Networks
-  - Diffusion-based reconstruction
-  - Spatio-temporal scientific data analysis
+selectedPublications: [6, 20]
 ---
 
-We combine physical knowledge and modern neural architectures to improve prediction, reconstruction, and uncertainty assessment for scientific data.
+We study how physical laws can guide the reconstruction and prediction of spatio-temporal processes from incomplete observations. Our research includes physics-informed neural networks, diffusion models for reconstruction, and methods for quantifying uncertainty in the resulting predictions.

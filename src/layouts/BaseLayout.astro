@@ -85,22 +85,53 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).toString(
       </footer>
     </div>
     <script is:inline>
-      const toggle = document.querySelector(".nav-toggle");
-      const nav = document.querySelector("#site-nav");
+      const header = document.querySelector(".header-inner");
+      const brand = header?.querySelector(".brand");
+      const toggle = header?.querySelector(".nav-toggle");
+      const nav = header?.querySelector("#site-nav");
 
-      if (toggle && nav) {
-        toggle.addEventListener("click", () => {
-          const expanded = toggle.getAttribute("aria-expanded") === "true";
-          toggle.setAttribute("aria-expanded", String(!expanded));
-          document.body.classList.toggle("nav-open", !expanded);
+      if (header && brand && toggle && nav) {
+        const links = [...nav.querySelectorAll("a")];
+        const mobile = window.matchMedia("(max-width: 820px)");
+        const isExpanded = () => toggle.getAttribute("aria-expanded") === "true";
+        const setExpanded = (expanded) => toggle.setAttribute("aria-expanded", String(expanded));
+
+        const inlineMenuFits = () => {
+          const headerGap = parseFloat(getComputedStyle(header).columnGap);
+          const linkGap = parseFloat(getComputedStyle(nav).columnGap);
+          const availableWidth = header.getBoundingClientRect().width - brand.getBoundingClientRect().width - headerGap;
+          const linkWidth = links.reduce((width, link) => width + link.getBoundingClientRect().width, 0);
+          return linkWidth + Math.max(0, links.length - 1) * linkGap <= availableWidth;
+        };
+
+        const updateLayout = () => {
+          const compact = mobile.matches || !inlineMenuFits();
+          if (compact === header.classList.contains("is-nav-compact")) return;
+
+          const focused = document.activeElement;
+          header.classList.toggle("is-nav-compact", compact);
+
+          if (compact && nav.contains(focused)) {
+            toggle.focus();
+          } else if (!compact) {
+            setExpanded(false);
+            if (focused === toggle) (nav.querySelector(".is-active") ?? links[0])?.focus();
+          }
+        };
+
+        toggle.addEventListener("click", () => setExpanded(!isExpanded()));
+        links.forEach((link) => link.addEventListener("click", () => setExpanded(false)));
+        header.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && isExpanded()) {
+            setExpanded(false);
+            toggle.focus();
+          }
         });
 
-        nav.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            toggle.setAttribute("aria-expanded", "false");
-            document.body.classList.remove("nav-open");
-          });
-        });
+        updateLayout();
+        mobile.addEventListener("change", updateLayout);
+        const resizeObserver = new ResizeObserver(updateLayout);
+        [header, brand, ...links].forEach((element) => resizeObserver.observe(element));
       }
     </script>
   </body>

@@ -23,9 +23,11 @@ export const siteConfig = {
   nav: [
     { label: "Home", href: "/" },
     { label: "Research", href: "/research/" },
+    { label: "Grants", href: "/grants/" },
     { label: "Publications", href: "/publications/" },
     { label: "Members", href: "/members/" },
-    { label: "News", href: "/news/" },
+    // Restore src/pages/news/_index.astro to index.astro before re-enabling this link.
+    // { label: "News", href: "/news/" },
     { label: "Seminars", href: "/seminars/" },
     { label: "Gallery", href: "/gallery/" }
   ]

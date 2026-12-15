@@ -12,7 +12,7 @@ const pages = defineCollection({
 const members = defineCollection({
   type: "content",
   schema: z.object({
-    nameKo: z.string(),
+    nameKo: z.string().optional(),
     nameEn: z.string(),
     role: z.enum(["professor", "postdoc", "phd", "ms", "intern"]),
     title: z.string().optional(),
@@ -42,8 +42,27 @@ const researchTopics = defineCollection({
     order: z.number(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
-    highlights: z.array(z.string())
+    // References publication sortIds in display order.
+    selectedPublications: z.array(z.number().int().positive())
+      .refine((ids) => new Set(ids).size === ids.length, "Duplicate publication ID in research topic")
+      .default([])
   })
+});
+
+const grantMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Use YYYY-MM");
+
+const grants = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    funder: z.string(),
+    grantNumber: z.string(),
+    start: grantMonth.optional(),
+    end: grantMonth.optional()
+  }).refine(
+    ({ start, end }) => start && end ? start <= end : start === end,
+    "Provide both grant dates in chronological order, or omit the period"
+  )
 });
 
 const featuredWork = defineCollection({
@@ -125,6 +144,7 @@ export const collections = {
   pages,
   members,
   researchTopics,
+  grants,
   featuredWork,
   publications,
   news,

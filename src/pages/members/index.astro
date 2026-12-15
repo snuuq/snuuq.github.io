@@ -59,13 +59,12 @@ const sortAlumni = (members) =>
     return a.data.nameEn.localeCompare(b.data.nameEn);
   });
 
-const alumniSummary = (member) => {
-  const title = alumniTitleMap[member.data.role] ?? memberTitle(member);
+const formatAlumniPeriod = (member) => {
   if (member.data.role === "ms" || member.data.role === "phd") {
-    return `${title} (${formatMonthYear(member.data.alumni.ended)})`;
+    return formatMonthYear(member.data.alumni.ended);
   }
 
-  return `${title} (${formatYear(member.data.joined)}-${formatYear(member.data.alumni.ended)})`;
+  return `${formatYear(member.data.joined)}-${formatYear(member.data.alumni.ended)}`;
 };
 
 const currentMembers = allMembers.filter((member) => !member.data.alumni);
@@ -141,7 +140,7 @@ const hasBody = (member) => member.body && member.body.trim().length > 0;
                 <MemberLinks links={member.data.links} />
               </div>
               <div class="member-title-line">
-                <strong>{memberTitle(member)}</strong>, Department of Statistics, Seoul National University (since {formatMonthYear(member.data.joined)})
+                <strong>{memberTitle(member)}</strong> (since {formatMonthYear(member.data.joined)})
               </div>
               <ul>
                 {hasBody(member) && (
@@ -235,18 +234,19 @@ const hasBody = (member) => member.body && member.body.trim().length > 0;
   )}
 
   {interns.length > 0 && (
-    <section class="members-section">
+    <section class="members-section is-compact-mobile">
       <h2 class="member-role-title">Interns</h2>
       <div class="member-grid-section is-three-up">
         {interns.map((member) => (
           <article class="member-grid-card">
             <div class="member-photo">
               <img
+                loading="lazy"
                 src={member.data.photo ?? avatarPlaceholder(member.data.nameEn, "#e9e3d6")}
                 alt={member.data.photoAlt ?? `${member.data.nameEn}'s profile image`}
               />
             </div>
-            <div>
+            <div class="member-details">
               <div class="member-heading">
                 <h3 class="member-name">{member.data.nameEn}</h3>
                 <MemberLinks links={member.data.links} />
@@ -272,23 +272,26 @@ const hasBody = (member) => member.body && member.body.trim().length > 0;
   )}
 
   {alumni.length > 0 && (
-    <section class="members-section">
+    <section class="members-section is-compact-mobile">
       <h2 class="member-role-title">Alumni</h2>
       <div class="alumni-grid">
         {alumni.map((member) => (
           <article class="alumni-card">
             <div class="member-photo">
               <img
+                loading="lazy"
                 src={member.data.photo ?? avatarPlaceholder(member.data.nameEn, "#dee1e5")}
                 alt={member.data.photoAlt ?? `${member.data.nameEn}'s profile image`}
               />
             </div>
-            <div>
+            <div class="member-details">
               <div class="member-heading">
                 <h3 class="member-name">{member.data.nameEn}</h3>
                 <MemberLinks links={member.data.links} />
               </div>
-              <div class="member-title-line"><strong>{alumniSummary(member)}</strong></div>
+              <div class="member-title-line">
+                <strong>{alumniTitleMap[member.data.role] ?? memberTitle(member)}</strong> ({formatAlumniPeriod(member)})
+              </div>
               <div class="plain-copy markdown-copy">
                 {hasBody(member) && <member.Content />}
                 {member.data.alumni?.destination && (

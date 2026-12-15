@@ -22,7 +22,7 @@ const memberTitle = member.data.title ?? roleTitleMap[member.data.role];
     <img src={avatarPlaceholder(member.data.nameEn)} alt={member.data.photoAlt ?? `Placeholder profile image for ${member.data.nameEn}`} />
   </div>
   <h3>{member.data.nameEn}</h3>
-  <p class="muted">{member.data.nameKo} · {memberTitle}</p>
+  <p class="muted">{member.data.nameEn} · {memberTitle}</p>
   <div class="member-copy">
     <slot />
   </div>

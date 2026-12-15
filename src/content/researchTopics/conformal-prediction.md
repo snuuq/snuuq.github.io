@@ -2,10 +2,7 @@
 title: Conformal Prediction
 order: 2
 image: /images/research/cp.png
-highlights:
-  - Conformal risk control
-  - Prediction intervals for simulator outputs
-  - Applications to disease forecasting and computer models
+selectedPublications: [23, 22]
 ---
 
-We investigate conformal approaches for risk-controlled prediction sets and calibrated uncertainty in mathematical and machine learning models.
+We develop conformal prediction methods for constructing prediction intervals and sets with finite-sample guarantees. Our current research focuses on conformal risk control and uncertainty quantification for computer model outputs, with applications to infectious disease forecasting.

@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatMonthYear } from "../../lib/dates";
+
+const grants = (await getCollection("grants")).sort(
+  (a, b) =>
+    (b.data.start ?? "").localeCompare(a.data.start ?? "") ||
+    a.data.title.localeCompare(b.data.title)
+);
+const formatGrantMonth = (month: string) => formatMonthYear(new Date(`${month}-01T00:00:00`));
+---
+
+<BaseLayout title="Grants" currentPath="/grants/">
+  <section class="page-title-section">
+    <div class="content-narrow">
+      <h1 class="page-title">Grants</h1>
+    </div>
+  </section>
+
+  <section class="section content-narrow" aria-label="Research grants">
+    {grants.map(async (grant) => {
+      const { title, funder, grantNumber, start, end } = grant.data;
+      const Content = grant.body?.trim() ? (await grant.render()).Content : undefined;
+      return (
+        <article class="research-grant">
+          <header class="grant-header">
+            <h2>{title}</h2>
+            {start && end && (
+              <div class="grant-period">
+                <time datetime={start}>{formatGrantMonth(start)}</time> – <time datetime={end}>{formatGrantMonth(end)}</time>
+              </div>
+            )}
+          </header>
+          <p>{funder} <span class="grant-number">(Grant No. {grantNumber})</span></p>
+          {Content && (
+            <div class="markdown-copy compact-markdown">
+              <Content />
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </section>
+</BaseLayout>

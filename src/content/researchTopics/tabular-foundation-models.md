@@ -2,10 +2,7 @@
 title: Tabular Foundation Models
 order: 5
 image: /images/research/tabpfn.png
-highlights:
-  - Reliable extrapolation and calibration
-  - Uncertainty analysis of Transformer-based tabular models
-  - Benchmarks for trustworthy deployment
+selectedPublications: [22]
 ---
 
-We analyze and improve tabular foundation models for reliable prediction, calibration, and uncertainty quantification in domains such as healthcare, finance, and environmental science.
+We study the statistical properties and theoretical foundations of tabular foundation models. Our research covers conditional coverage and conformal calibration, the structural causal models (SCMs) underlying TabPFN’s pretraining, embeddings for tabular data, and fine-tuning for prediction in physical systems.

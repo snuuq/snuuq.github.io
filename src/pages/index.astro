@@ -12,6 +12,7 @@ const pinnedNews = allNews.filter((item) => item.data.pinned).sort(sortByDateDes
 const regularNews = allNews.filter((item) => !item.data.pinned).sort(sortByDateDesc);
 const allOrderedNews = [...pinnedNews, ...regularNews];
 const news = allOrderedNews.slice(0, 5);
+const hasNewsPage = siteConfig.nav.some((item) => item.href === "/news/");
 const highlightedGallery = allGallery
   .filter((item) => item.data.highlight && item.data.image)
   .sort(sortByDateDesc);
@@ -61,7 +62,7 @@ const heroImages =
         </li>
       ))}
     </ul>
-    {allOrderedNews.length > 5 && (
+    {hasNewsPage && allOrderedNews.length > 5 && (
       <p class="see-more-wrap">
         <a href="/news/" class="see-more-link">See more</a>
       </p>
