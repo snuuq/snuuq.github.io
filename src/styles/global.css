@@ -806,7 +806,7 @@ main {
 
 .member-grid-card {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 230px 1fr;
   gap: 1.4rem;
   align-items: start;
 }
@@ -820,8 +820,8 @@ main {
   aspect-ratio: 0.84 / 1;
 }
 
-.member-grid-card .member-photo img {
-  aspect-ratio: 0.9 / 1;
+.member-grid-section:not(.is-three-up) .member-photo img {
+  object-position: center top;
 }
 
 .member-grid-card .member-title-line {
