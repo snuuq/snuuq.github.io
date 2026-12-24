@@ -1,7 +1,7 @@
 ---
 title: "Induction, Algebraic Structures, and Hierarchies"
 series: 2026-winter-lean
-speaker: "Myeonggeum Ko"
+speaker: "Changju Choe"
 date: 2027-02-01
 week: 4
 ---
