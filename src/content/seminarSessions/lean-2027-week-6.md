@@ -1,7 +1,7 @@
 ---
 title: "Topology"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Myeonggeum Ko"
 date: 2027-02-15
 week: 6
 ---
