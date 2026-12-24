@@ -1,7 +1,7 @@
 ---
 title: "Sets and Functions"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Dayeon Yoon"
 date: 2027-01-25
 week: 3
 ---
