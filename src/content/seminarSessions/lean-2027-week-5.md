@@ -1,7 +1,7 @@
 ---
 title: "Linear Algebra"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Seongjae Kim"
 date: 2027-02-08
 week: 5
 ---
