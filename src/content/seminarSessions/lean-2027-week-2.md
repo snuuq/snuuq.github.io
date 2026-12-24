@@ -1,7 +1,7 @@
 ---
 title: "Logic"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Gunwoo Cho"
 date: 2027-01-18
 week: 2
 ---
