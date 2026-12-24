@@ -4,6 +4,7 @@ series: 2026-winter-lean
 speaker: "Dayeon Yoon"
 date: 2027-01-25
 week: 3
+materials: ""
 ---
 
 This session formalizes statements about sets and functions and explores how their mathematical properties are expressed in Lean.
