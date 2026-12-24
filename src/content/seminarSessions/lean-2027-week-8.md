@@ -1,9 +1,10 @@
 ---
 title: "Integration and Measure Theory"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Sungwoo Park"
 date: 2027-03-01
 week: 8
+materials: ""
 ---
 
 This session introduces the formalization of integration and measure-theoretic concepts using Lean and Mathlib.
