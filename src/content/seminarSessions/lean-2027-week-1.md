@@ -1,7 +1,7 @@
 ---
 title: "Basics"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Jikwang Kim"
 date: 2027-01-04
 week: 1
 ---
