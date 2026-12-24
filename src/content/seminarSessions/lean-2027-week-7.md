@@ -1,9 +1,10 @@
 ---
 title: "Differential Calculus"
 series: 2026-winter-lean
-speaker: ""
+speaker: "Kyeongtae Ko"
 date: 2027-02-22
 week: 7
+materials: ""
 ---
 
 This session works through formal statements and proofs from differential calculus in Lean.
