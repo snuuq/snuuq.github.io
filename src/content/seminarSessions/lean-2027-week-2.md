@@ -4,6 +4,7 @@ series: 2026-winter-lean
 speaker: "Gunwoo Cho"
 date: 2027-01-18
 week: 2
+materials: ""
 ---
 
 This session practices formal proofs involving implication, quantifiers, conjunction, disjunction, and negation.
