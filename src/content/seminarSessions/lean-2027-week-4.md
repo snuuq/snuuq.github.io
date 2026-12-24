@@ -4,6 +4,7 @@ series: 2026-winter-lean
 speaker: "Changju Choe"
 date: 2027-02-01
 week: 4
+materials: ""
 ---
 
 This session combines induction and recursion with algebraic structures and an introduction to the hierarchy of abstractions used in Lean.
